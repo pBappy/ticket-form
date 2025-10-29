@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Information</title>
+    <style>
+        /* বেসিক স্টাইল এবং বডিকে সেন্টারে আনা */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d0d0d0; /* পেজের ব্যাকগ্রাউন্ড */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0; /* লম্বা ফর্মের জন্য উপরে-নিচে প্যাডিং */
+        }
+
+        /* ফর্মের মূল কন্টেইনার */
+        .ticket-form-container {
+            width: 600px;
+            border: 1px solid #999;
+            background-color: #f7f7f7; /* ফর্মের বডির হালকা ধূসর রঙ */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            overflow: hidden; /* ভেতরের কন্টেন্টকে বর্ডার রেডিয়াসের মধ্যে রাখে */
+        }
+
+        /* ফর্মের হেডার */
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 15px;
+            background-color: #e0e0e0; /* হেডারের ধূসর রঙ */
+            border-bottom: 1px solid #b0b0b0;
+        }
+
+        .form-header h2 {
+            margin: 0;
+            font-size: 1em; /* 16px */
+            font-weight: bold;
+        }
+
+        .close-btn {
+            font-size: 22px;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+            user-select: none; /* যাতে সিলেক্ট না হয় */
+        }
+        .close-btn:hover {
+            color: #000;
+        }
+
+        /* ফর্মের বডি (টেবিল লেআউট) */
+        .form-body-table {
+            padding: 20px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse; /* বর্ডারগুলোকে একীভূত করে */
+            border: 1px solid #999; /* বাইরের বর্ডার */
+        }
+
+        .info-table td {
+            border: 1px solid #999; /* ভেতরের সব বর্ডার */
+            padding: 8px;
+            vertical-align: middle;
+        }
+
+        /* প্রথম কলাম (লেবেল) স্টাইল */
+        .info-table td:first-child {
+            width: 160px;
+            background-color: #f5f5f5;
+        }
+
+        .info-table label {
+            text-align: left; /* align left */
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #222;
+            display: block; /* পুরো সেল জুড়ে থাকার জন্য */
+        }
+
+        /* ইনপুট ফিল্ড এবং সিলেক্ট বক্স */
+        .info-table input[type="text"],
+        .info-table input[type="datetime-local"],
+        .info-table select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #888;
+            border-radius: 3px;
+            box-sizing: border-box; /* প্যাডিং এবং বর্ডার সহ ১০০% প্রস্থ */
+            font-size: 0.9em;
+            background-color: #fff;
+        }
+
+        /* ফর্মের ফুটার (বাটন) */
+        .form-footer {
+            padding: 12px;
+            background-color: #e0e0e0;
+            border-top: 1px solid #b0b0b0;
+            text-align: center;
+        }
+
+        .form-footer button {
+            padding: 6px 12px;
+            margin: 2px 4px;
+            font-size: 0.85em; /* 13px */
+            border: 1px solid #999;
+            border-radius: 3px;
+            cursor: pointer;
+            background-image: linear-gradient(to bottom, #fdfdfd, #e0e0e0);
+        }
+
+        .form-footer button:hover {
+            background-image: linear-gradient(to top, #fdfdfd, #e0e0e0);
+        }
+
+        .button-group-top {
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ticket-form-container">
+        
+        <div class="form-header">
+            <h2>Ticket Information</h2>
+            <span class="close-btn">&times;</span>
+        </div>
+
+        <div class="form-body-table">
+            <table class="info-table">
+                <tbody>
+                    <tr>
+                        <td><label for="station">Station</label></td>
+                        <td><input type="text" id="station" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="journeyDate">Journey Date</label></td>
+                        <td><input type="datetime-local" id="journeyDate" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="ticketIssue">Ticket Issue</label></td>
+                        <td><input type="datetime-local" id="ticketIssue" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="seatNo">Seat No.</label></td>
+                        <td><input type="text" id="seatNo" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="seatFare">Seat Fare</label></td>
+                        <td><input type="text" id="seatFare" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="passengerName">Passenger Name</label></td>
+                        <td><input type="text" id="passengerName" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="gender">Gender</label></td>
+                        <td>
+                            <select id="gender">
+                                <option value="" selected disabled>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="contactNo">Contact No</label></td>
+                        <td><input type="text" id="contactNo" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="depCounter">Departure Counter</label></td>
+                        <td><input type="text" id="depCounter" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="issueCounter">Issue Counter</label></td>
+                        <td><input type="text" id="issueCounter" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="counterContact">Counter Contact No</label></td>
+                        <td><input type="text" id="counterContact" value=""></td>
+                    </tr>
+                    <tr>
+                        <td><label for="issuedBy">Issued By</label></td>
+                        <td><input type="text" id="issuedBy" value=""></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-footer">
+            <div class="button-group-top">
+                <button>Close</button>
+                <button>Return Seat</button>
+                <button>For Sale</button>
+                <button>Print Ticket</button>
+                <button>Allow Print Ticket</button>
+            </div>
+            <div class="button-group-bottom">
+                <button>Save Info</button>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
